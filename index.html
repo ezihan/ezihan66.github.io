@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello | Personal Space</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="tree-canvas"></canvas>
+
+  <!-- 右上角紧邻工具栏：语言切换 + 设置 -->
+  <div class="topbar-controls" id="topbar-controls">
+    <div class="control-group" id="lang-group">
+      <button class="top-btn" id="lang-btn" type="button" aria-expanded="false" aria-controls="lang-popover">
+        <span>🌐</span>
+        <span id="lang-current-badge">中</span>
+      </button>
+      <div class="popover-menu lang-popover" id="lang-popover" role="menu" aria-label="语言切换">
+        <button class="lang-item" type="button" data-lang="zh"><span>中文</span><span>ZH</span></button>
+        <button class="lang-item" type="button" data-lang="ja"><span>日本語</span><span>JA</span></button>
+        <button class="lang-item" type="button" data-lang="en"><span>English</span><span>EN</span></button>
+      </div>
+    </div>
+
+    <span class="toolbar-divider" aria-hidden="true"></span>
+
+    <div class="control-group" id="settings-group">
+      <button class="top-btn" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings-popover">
+        <span class="gear-icon">⚙</span>
+        <span id="settings-btn-text">设置</span>
+      </button>
+      <div class="popover-menu settings-popover" id="settings-popover" role="region" aria-label="小猫换肤设置">
+        <div class="popover-header">
+          <span class="popover-title" id="skin-popover-title">🐾 小猫皮肤</span>
+          <span class="cat-skin-label" id="cat-skin-name">奶白蓝眼</span>
+        </div>
+        <div class="skin-grid" id="skin-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge" id="hero-badge">Playground &amp; Notes</div>
+      <h1 id="hero-title">你好，欢迎来到这里。</h1>
+
+      <div class="links">
+        <a class="btn" href="about.html" id="btn-about">关于作者</a>
+        <a class="btn" href="#guestbook" id="btn-guestbook">留言板</a>
+      </div>
+    </section>
+
+    <!-- 可交互留言板 -->
+    <h2 id="guestbook" class="section-title"><span id="section-guestbook">Guestbook</span></h2>
+    <section class="guestbook-box">
+      <div class="guestbook-header">
+        <div class="guestbook-header-left">
+          <h2 id="gb-title">留言板</h2>
+          <span class="storage-badge" id="gb-storage-badge">Local</span>
+        </div>
+        <span class="count-pill" id="gb-count">0 条留言</span>
+      </div>
+
+      <form class="gb-form" id="gb-form" novalidate>
+        <div class="gb-row">
+          <input class="gb-input" type="text" id="gb-name-input" maxlength="24" placeholder="你的昵称（留空则显示匿名）" />
+          <button class="gb-submit" type="submit" id="gb-submit-btn">发送留言</button>
+        </div>
+        <textarea class="gb-textarea" id="gb-msg-input" maxlength="280" placeholder="写点什么吧……（支持 Ctrl/Cmd + Enter 快速发送）"></textarea>
+        <div class="gb-footer">
+          <span class="gb-error" id="gb-error"></span>
+          <span id="gb-counter">0 / 280</span>
+        </div>
+      </form>
+
+      <div class="gb-list" id="gb-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

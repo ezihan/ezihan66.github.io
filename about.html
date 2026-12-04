@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于作者 | About</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="tree-canvas"></canvas>
+
+  <!-- 右上角紧邻工具栏：语言切换 + 设置 -->
+  <div class="topbar-controls" id="topbar-controls">
+    <div class="control-group" id="lang-group">
+      <button class="top-btn" id="lang-btn" type="button" aria-expanded="false" aria-controls="lang-popover">
+        <span>🌐</span>
+        <span id="lang-current-badge">中</span>
+      </button>
+      <div class="popover-menu lang-popover" id="lang-popover" role="menu" aria-label="语言切换">
+        <button class="lang-item" type="button" data-lang="zh"><span>中文</span><span>ZH</span></button>
+        <button class="lang-item" type="button" data-lang="ja"><span>日本語</span><span>JA</span></button>
+        <button class="lang-item" type="button" data-lang="en"><span>English</span><span>EN</span></button>
+      </div>
+    </div>
+
+    <span class="toolbar-divider" aria-hidden="true"></span>
+
+    <div class="control-group" id="settings-group">
+      <button class="top-btn" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings-popover">
+        <span class="gear-icon">⚙</span>
+        <span id="settings-btn-text">设置</span>
+      </button>
+      <div class="popover-menu settings-popover" id="settings-popover" role="region" aria-label="小猫换肤设置">
+        <div class="popover-header">
+          <span class="popover-title" id="skin-popover-title">🐾 小猫皮肤</span>
+          <span class="cat-skin-label" id="cat-skin-name">奶白蓝眼</span>
+        </div>
+        <div class="skin-grid" id="skin-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="links" style="margin-top: 0; margin-bottom: 24px;">
+        <a class="btn" href="index.html" id="btn-back-home">← 返回主页</a>
+        <a class="btn" href="https://github.com" target="_blank" rel="noreferrer" id="btn-github">GitHub</a>
+      </div>
+
+      <div class="badge" id="about-badge">About &amp; Works</div>
+      <h1 id="about-title">关于作者</h1>
+
+      <!-- 自我介绍预留位：后续可在此填入个人简介 -->
+      <p class="bio-placeholder" id="about-bio"></p>
+    </section>
+
+    <h2 id="projects" class="section-title"><span id="section-projects">Projects</span></h2>
+    <section class="grid">
+      <div class="card">
+        <h2 id="proj1-title">BriefFlow Backend</h2>
+        <p id="proj1-desc">基于 Python 与 Gemini API 的自动化新闻聚合与重要度结构化分析服务。</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">JSON</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="proj2-title">Map Photo Organizer</h2>
+        <p id="proj2-desc">JPHACKS 2025 团队项目，负责 UI/UX 原型与 React Native 地图相册前端实现。</p>
+        <div class="tags">
+          <span class="tag">React Native</span>
+          <span class="tag">Figma</span>
+          <span class="tag">UI/UX</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="proj3-title">ASCII 3D Tree</h2>
+        <p id="proj3-desc">纯矩阵旋转、透视投影与 Z-Buffer 深度排序驱动的实时字符点云渲染引擎。</p>
+        <div class="tags">
+          <span class="tag">Linear Algebra</span>
+          <span class="tag">Canvas 2D</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
