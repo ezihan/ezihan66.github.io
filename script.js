@@ -17,7 +17,11 @@ const I18N = {
     btnAbout: '关于作者',
     btnBackHome: '← 返回主页',
     btnGithub: 'GitHub',
-    btnGuestbook: '留言板',
+    dockEvents: '关东冬日活动',
+    dockGuestbook: '留言板',
+    eventsTitle: '🎄 关东近期节日与圣诞集市',
+    eventsSubtitle: '由 AI 定时整理东京・横滨等关东圈的圣诞集市与冬日灯光秀情报',
+    eventDetailLink: '查看官方详情 →',
     aboutBadge: 'About & Works',
     aboutTitle: '关于作者',
     secProjects: 'Projects',
@@ -27,8 +31,7 @@ const I18N = {
     proj2Desc: 'JPHACKS 2025 团队项目，负责 UI/UX 原型与 React Native 地图相册前端实现。',
     proj3Title: 'ASCII 3D Tree',
     proj3Desc: '纯矩阵旋转、透视投影与 Z-Buffer 深度排序驱动的实时字符点云渲染引擎。',
-    secGuestbook: 'Guestbook',
-    gbTitle: '留言板',
+    gbTitle: '💬 留言板',
     gbStorageCloud: 'Cloud · Supabase',
     gbStorageLocal: 'Local · Browser',
     gbCount: (n) => `${n} 条留言`,
@@ -66,7 +69,11 @@ const I18N = {
     btnAbout: '作者について',
     btnBackHome: '← ホームへ戻る',
     btnGithub: 'GitHub',
-    btnGuestbook: 'ゲストブック',
+    dockEvents: '関東イベント',
+    dockGuestbook: 'ゲストブック',
+    eventsTitle: '🎄 関東クリスマスマーケット・冬イベント',
+    eventsSubtitle: 'AI が東京・横浜など関東エリアの季節イベント情報を自動整理',
+    eventDetailLink: '公式サイトを見る →',
     aboutBadge: 'About & Works',
     aboutTitle: '作者について',
     secProjects: 'Projects',
@@ -76,8 +83,7 @@ const I18N = {
     proj2Desc: 'JPHACKS 2025 チーム開発。UI/UX 設計と React Native 地図フォトアプリを担当。',
     proj3Title: 'ASCII 3D Tree',
     proj3Desc: '回転行列・透視投影・Zバッファ法で描画するリアルタイム文字点群レンダラー。',
-    secGuestbook: 'Guestbook',
-    gbTitle: 'ゲストブック',
+    gbTitle: '💬 ゲストブック',
     gbStorageCloud: 'Cloud · Supabase',
     gbStorageLocal: 'Local · Browser',
     gbCount: (n) => `${n} 件のメッセージ`,
@@ -115,7 +121,11 @@ const I18N = {
     btnAbout: 'About',
     btnBackHome: '← Back to Home',
     btnGithub: 'GitHub',
-    btnGuestbook: 'Guestbook',
+    dockEvents: 'Kanto Events',
+    dockGuestbook: 'Guestbook',
+    eventsTitle: '🎄 Kanto Winter & Christmas Markets',
+    eventsSubtitle: 'AI-curated seasonal markets and winter illuminations around Tokyo & Yokohama',
+    eventDetailLink: 'Official site →',
     aboutBadge: 'About & Works',
     aboutTitle: 'About',
     secProjects: 'Projects',
@@ -125,8 +135,7 @@ const I18N = {
     proj2Desc: 'JPHACKS 2025 team project; designed UI/UX and built the React Native map photo frontend.',
     proj3Title: 'ASCII 3D Tree',
     proj3Desc: 'Real-time character point-cloud renderer using rotation matrices, perspective projection, and Z-buffer.',
-    secGuestbook: 'Guestbook',
-    gbTitle: 'Guestbook',
+    gbTitle: '💬 Guestbook',
     gbStorageCloud: 'Cloud · Supabase',
     gbStorageLocal: 'Local · Browser',
     gbCount: (n) => `${n} ${n === 1 ? 'note' : 'notes'}`,
@@ -394,7 +403,171 @@ const pixelCat = {
 };
 
 // ==========================================
-// 3. 留言板存储层（Supabase 云端 + localStorage 兜底）
+// 3. 行内下拉面板控制器（关东活动 & 留言板）
+// ==========================================
+const navToggleButtons = document.querySelectorAll('.nav-toggle-btn[data-drawer]');
+const drawers = {
+  events: document.getElementById('drawer-events'),
+  guestbook: document.getElementById('drawer-guestbook')
+};
+let activeDrawer = null;
+
+function setDrawer(name) {
+  const next = activeDrawer === name ? null : name;
+  activeDrawer = next;
+
+  Object.entries(drawers).forEach(([key, el]) => {
+    if (!el) return;
+    const isOpen = key === next;
+    if (!isOpen && el.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+    el.classList.toggle('open', isOpen);
+    el.setAttribute('aria-hidden', String(!isOpen));
+  });
+
+  navToggleButtons.forEach((btn) => {
+    const isOpen = btn.dataset.drawer === next;
+    btn.classList.toggle('active', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+navToggleButtons.forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setDrawer(btn.dataset.drawer);
+  });
+});
+
+document.querySelectorAll('[data-close-drawer]').forEach((btn) => {
+  btn.addEventListener('click', () => setDrawer(null));
+});
+
+// ==========================================
+// 4. 关东节日与圣诞集市模块（优先读 data/events.json，内置兜底）
+// ==========================================
+const DEFAULT_KANTO_EVENTS = [
+  {
+    area: { zh: '东京・明治神宫外苑', ja: '東京・明治神宮外苑', en: 'Tokyo · Meiji Jingu Gaien' },
+    title: { zh: '东京圣诞集市 2026', ja: '東京クリスマスマーケット2026', en: 'Tokyo Christmas Market 2026' },
+    date: '2026.11.21 – 12.25',
+    summary: {
+      zh: '高达 14 米的巨型圣诞金字塔与木屋市集，提供热红酒、德式香肠及手工艺品。',
+      ja: '高さ14mのクリスマスピラミッドとヒュッテが並ぶ日本最大級のクリスマスマーケット。',
+      en: 'Features a 14m Christmas pyramid, wooden huts, mulled wine, and German festive treats.'
+    },
+    url: 'https://tokyochristmas.net/'
+  },
+  {
+    area: { zh: '神奈川・横滨红砖仓库', ja: '神奈川・横浜赤レンガ倉庫', en: 'Yokohama · Red Brick Warehouse' },
+    title: { zh: 'Christmas Market in 横滨红砖仓库', ja: 'Christmas Market in 横浜赤レンガ倉庫', en: 'Yokohama Red Brick Christmas Market' },
+    date: '2026.11.22 – 12.25',
+    summary: {
+      zh: '海港夜景搭配约 10 米高真冷杉圣诞树与灯光顶棚，夜晚氛围感拉满。',
+      ja: '港の夜景とともに約10mの本物のモミの木ツリーとイルミネーションルーフを楽しめる定番イベント。',
+      en: 'Harbor night views paired with a 10m real fir tree and canopy illuminations.'
+    },
+    url: 'https://www.yokohama-akarenga.jp/christmas/'
+  },
+  {
+    area: { zh: '东京・六本木新城', ja: '東京・六本木ヒルズ', en: 'Tokyo · Roppongi Hills' },
+    title: { zh: '六本木圣诞集市 & 榉树坂点灯', ja: '六本木ヒルズ クリスマスマーケット & けやき坂イルミ', en: 'Roppongi Hills Christmas & Keyakizaka' },
+    date: '2026.11.23 – 12.25',
+    summary: {
+      zh: '重现德国斯图加特传统集市氛围，步行即达经典蓝白灯光东京塔机位。',
+      ja: 'ドイツ・シュトゥットガルトの本格マーケットを再現。けやき坂の白銀イルミネーションも必見。',
+      en: 'Authentic Stuttgart-style market steps away from the iconic blue-and-white Tokyo Tower view.'
+    },
+    url: 'https://www.roppongihills.com/'
+  },
+  {
+    area: { zh: '东京・丸之内仲通', ja: '東京・丸の内仲通り', en: 'Tokyo · Marunouchi' },
+    title: { zh: '丸之内香槟金冬日灯光秀', ja: '丸の内イルミネーション 2026', en: 'Marunouchi Champagne Gold Illumination' },
+    date: '2026.11.14 – 2027.02.16',
+    summary: {
+      zh: '约 1.2 公里林荫道点亮香槟金色 LED，沿途设有圣诞限定快闪与热饮小摊。',
+      ja: '約1.2kmの並木道がシャンパンゴールドに輝く恒例イベント。期間限定マーケットも開催。',
+      en: 'Over 1.2 km of tree-lined avenue glowing in champagne gold with seasonal pop-up stalls.'
+    },
+    url: 'https://www.marunouchi.com/'
+  }
+];
+
+let kantoEvents = DEFAULT_KANTO_EVENTS;
+const eventsListEl = document.getElementById('events-list');
+const dockEventsCount = document.getElementById('dock-events-count');
+
+function pickLocalized(field) {
+  if (typeof field === 'string') return field;
+  return field?.[currentLang] || field?.zh || field?.ja || field?.en || '';
+}
+
+function renderKantoEvents() {
+  if (dockEventsCount) dockEventsCount.textContent = String(kantoEvents.length);
+  if (!eventsListEl) return;
+  const dict = I18N[currentLang];
+  eventsListEl.innerHTML = '';
+
+  kantoEvents.forEach((ev) => {
+    const card = document.createElement('article');
+    card.className = 'event-card';
+
+    const top = document.createElement('div');
+    top.className = 'event-card-top';
+
+    const title = document.createElement('div');
+    title.className = 'event-name';
+    title.textContent = pickLocalized(ev.title);
+
+    const area = document.createElement('span');
+    area.className = 'event-area';
+    area.textContent = pickLocalized(ev.area);
+
+    top.append(title, area);
+
+    const date = document.createElement('div');
+    date.className = 'event-date';
+    date.textContent = `📅 ${ev.date}`;
+
+    const summary = document.createElement('p');
+    summary.className = 'event-summary';
+    summary.textContent = pickLocalized(ev.summary);
+
+    card.append(top, date, summary);
+
+    if (ev.url) {
+      const link = document.createElement('a');
+      link.className = 'event-link';
+      link.href = ev.url;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      link.textContent = dict.eventDetailLink;
+      card.appendChild(link);
+    }
+
+    eventsListEl.appendChild(card);
+  });
+}
+
+async function initKantoEvents() {
+  renderKantoEvents();
+  if (!eventsListEl || window.location.protocol === 'file:') return;
+  try {
+    const res = await fetch('./data/events.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data?.events) && data.events.length > 0) {
+      kantoEvents = data.events;
+      renderKantoEvents();
+    }
+  } catch {
+    // 尚未生成 data/events.json 时静默使用内置默认数据
+  }
+}
+
+// ==========================================
+// 5. 留言板存储层（Supabase 云端 + localStorage 兜底）
 // ==========================================
 const SUPABASE_CONFIG = {
   url: 'https://fcomchbuwltzxtiqlajm.supabase.co',
@@ -409,6 +582,7 @@ const gbErrorEl = document.getElementById('gb-error');
 const gbCounterEl = document.getElementById('gb-counter');
 const gbListEl = document.getElementById('gb-list');
 const gbCountPill = document.getElementById('gb-count');
+const dockGbCount = document.getElementById('dock-gb-count');
 const gbStorageBadge = document.getElementById('gb-storage-badge');
 const gbSubmitBtn = document.getElementById('gb-submit-btn');
 
@@ -486,6 +660,7 @@ function formatTimestamp(ts) {
 }
 
 function renderMessages() {
+  if (dockGbCount) dockGbCount.textContent = String(messages.length);
   if (!gbForm || !gbListEl) return;
   const dict = I18N[currentLang];
   const cloudMode = isSupabaseConfigured();
@@ -645,7 +820,7 @@ if (gbForm) {
 }
 
 // ==========================================
-// 4. 顶栏菜单、三语切换与小猫换肤
+// 6. 顶栏菜单、三语切换与小猫换肤
 // ==========================================
 const langGroup = document.getElementById('lang-group');
 const langBtn = document.getElementById('lang-btn');
@@ -694,6 +869,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeAllPopovers();
+    setDrawer(null);
   }
 });
 
@@ -718,7 +894,10 @@ function applyLanguage(lang) {
   setTextIfExists('btn-about', dict.btnAbout);
   setTextIfExists('btn-back-home', dict.btnBackHome);
   setTextIfExists('btn-github', dict.btnGithub);
-  setTextIfExists('btn-guestbook', dict.btnGuestbook);
+  setTextIfExists('dock-events-label', dict.dockEvents);
+  setTextIfExists('dock-gb-label', dict.dockGuestbook);
+  setTextIfExists('events-title', dict.eventsTitle);
+  setTextIfExists('events-subtitle', dict.eventsSubtitle);
   setTextIfExists('about-badge', dict.aboutBadge);
   setTextIfExists('about-title', dict.aboutTitle);
   setTextIfExists('section-projects', dict.secProjects);
@@ -728,7 +907,6 @@ function applyLanguage(lang) {
   setTextIfExists('proj2-desc', dict.proj2Desc);
   setTextIfExists('proj3-title', dict.proj3Title);
   setTextIfExists('proj3-desc', dict.proj3Desc);
-  setTextIfExists('section-guestbook', dict.secGuestbook);
   setTextIfExists('gb-title', dict.gbTitle);
 
   if (gbNameInput) gbNameInput.placeholder = dict.gbNamePlaceholder;
@@ -748,6 +926,7 @@ function applyLanguage(lang) {
     if (shortEl) shortEl.textContent = getSkinLabel(s.id, 'short');
   });
 
+  renderKantoEvents();
   renderMessages();
 }
 
@@ -794,10 +973,11 @@ if (skinGrid) {
 }
 
 applyLanguage(currentLang);
+initKantoEvents();
 initMessages();
 
 // ==========================================
-// 5. 画布动画渲染循环
+// 7. 画布动画渲染循环
 // ==========================================
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);

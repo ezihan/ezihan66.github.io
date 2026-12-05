@@ -40,42 +40,74 @@
     </div>
   </div>
 
-  <main class="container">
+  <!-- 左上角紧凑首屏 + 行内下拉展开面板 -->
+  <main class="container home-stage">
     <section class="hero">
       <div class="badge" id="hero-badge">Playground &amp; Notes</div>
       <h1 id="hero-title">你好，欢迎来到这里。</h1>
 
       <div class="links">
         <a class="btn" href="about.html" id="btn-about">关于作者</a>
-        <a class="btn" href="#guestbook" id="btn-guestbook">留言板</a>
+
+        <button class="btn nav-toggle-btn" type="button" data-drawer="events" id="dock-events-btn" aria-expanded="false" aria-controls="drawer-events">
+          <span>🎄</span>
+          <span id="dock-events-label">关东冬日活动</span>
+          <span class="dock-badge" id="dock-events-count">4</span>
+        </button>
+
+        <button class="btn nav-toggle-btn" type="button" data-drawer="guestbook" id="dock-gb-btn" aria-expanded="false" aria-controls="drawer-guestbook">
+          <span>💬</span>
+          <span id="dock-gb-label">留言板</span>
+          <span class="dock-badge" id="dock-gb-count">0</span>
+        </button>
       </div>
     </section>
 
-    <!-- 可交互留言板 -->
-    <h2 id="guestbook" class="section-title"><span id="section-guestbook">Guestbook</span></h2>
-    <section class="guestbook-box">
-      <div class="guestbook-header">
-        <div class="guestbook-header-left">
-          <h2 id="gb-title">留言板</h2>
-          <span class="storage-badge" id="gb-storage-badge">Local</span>
+    <!-- 按钮下方弹出的下拉面板容器 -->
+    <div class="inline-panels">
+      <!-- 面板 1：关东节日活动（AI 精选） -->
+      <section class="dropdown-panel" id="drawer-events" aria-hidden="true">
+        <div class="panel-inner">
+          <div class="drawer-header">
+            <div class="guestbook-header-left">
+              <h2 id="events-title">🎄 关东近期节日与圣诞集市</h2>
+              <span class="storage-badge" id="events-ai-badge">AI Curated · Kanto</span>
+            </div>
+            <button class="drawer-close" type="button" data-close-drawer aria-label="关闭">✕</button>
+          </div>
+          <p class="drawer-sub" id="events-subtitle">由 AI 定时整理东京・横滨等关东圈的圣诞集市与冬日灯光秀情报</p>
+          <div class="events-list" id="events-list"></div>
         </div>
-        <span class="count-pill" id="gb-count">0 条留言</span>
-      </div>
+      </section>
 
-      <form class="gb-form" id="gb-form" novalidate>
-        <div class="gb-row">
-          <input class="gb-input" type="text" id="gb-name-input" maxlength="24" placeholder="你的昵称（留空则显示匿名）" />
-          <button class="gb-submit" type="submit" id="gb-submit-btn">发送留言</button>
-        </div>
-        <textarea class="gb-textarea" id="gb-msg-input" maxlength="280" placeholder="写点什么吧……（支持 Ctrl/Cmd + Enter 快速发送）"></textarea>
-        <div class="gb-footer">
-          <span class="gb-error" id="gb-error"></span>
-          <span id="gb-counter">0 / 280</span>
-        </div>
-      </form>
+      <!-- 面板 2：云端留言板 -->
+      <section class="dropdown-panel" id="drawer-guestbook" aria-hidden="true">
+        <div class="panel-inner">
+          <div class="drawer-header">
+            <div class="guestbook-header-left">
+              <h2 id="gb-title">💬 留言板</h2>
+              <span class="storage-badge" id="gb-storage-badge">Cloud · Supabase</span>
+              <span class="count-pill" id="gb-count">0 条留言</span>
+            </div>
+            <button class="drawer-close" type="button" data-close-drawer aria-label="关闭">✕</button>
+          </div>
 
-      <div class="gb-list" id="gb-list"></div>
-    </section>
+          <form class="gb-form" id="gb-form" novalidate>
+            <div class="gb-row">
+              <input class="gb-input" type="text" id="gb-name-input" maxlength="24" placeholder="你的昵称（留空则显示匿名）" />
+              <button class="gb-submit" type="submit" id="gb-submit-btn">发送留言</button>
+            </div>
+            <textarea class="gb-textarea" id="gb-msg-input" maxlength="280" placeholder="写点什么吧……（支持 Ctrl/Cmd + Enter 快速发送）"></textarea>
+            <div class="gb-footer">
+              <span class="gb-error" id="gb-error"></span>
+              <span id="gb-counter">0 / 280</span>
+            </div>
+          </form>
+
+          <div class="gb-list" id="gb-list"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="script.js"></script>

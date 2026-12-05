@@ -1,0 +1,100 @@
+{
+  "updated_at": "2026-12-05 14:53 JST",
+  "events": [
+    {
+      "area": {
+        "zh": "东京·台场",
+        "ja": "東京・お台場",
+        "en": "Tokyo Odaiba"
+      },
+      "title": {
+        "zh": "东京圣诞集市 2026",
+        "ja": "東京クリスマスマーケット 2026",
+        "en": "Tokyo Christmas Market 2026"
+      },
+      "date": "2026.12.01 – 2026.12.25",
+      "summary": {
+        "zh": "东京最具代表性的大型圣诞集市，拥有正宗的德国圣诞装饰与美食。",
+        "ja": "本格的なドイツのクリスマス雑貨やグルメが楽しめる、都内最大級のマーケット。",
+        "en": "Tokyo's premier Christmas market featuring authentic German decorations and festive foods."
+      },
+      "url": "https://tokyochristmas.net/"
+    },
+    {
+      "area": {
+        "zh": "东京·六本木",
+        "ja": "東京・六本木",
+        "en": "Tokyo Roppongi"
+      },
+      "title": {
+        "zh": "六本木新城 圣诞集市 2026",
+        "ja": "六本木ヒルズ クリスマスマーケット 2026",
+        "en": "Roppongi Hills Christmas Market 2026"
+      },
+      "date": "2026.12.01 – 2026.12.25",
+      "summary": {
+        "zh": "重现世界最大德国圣诞集市的氛围，贩售正宗手工艺品与热红酒。",
+        "ja": "世界最大級のドイツ・シュツットガルトの雰囲気を再現し、伝統的な雑貨や料理が並ぶ。",
+        "en": "Recreates the world's largest German Christmas market with traditional crafts and mulled wine."
+      },
+      "url": "https://www.roppongihills.com/events/christmas/"
+    },
+    {
+      "area": {
+        "zh": "神奈川·横滨",
+        "ja": "神奈川・横浜",
+        "en": "Kanagawa Yokohama"
+      },
+      "title": {
+        "zh": "横滨红砖仓库圣诞集市 2026",
+        "ja": "横浜赤レンガ倉庫 クリスマスマーケット 2026",
+        "en": "Yokohama Red Brick Warehouse Christmas Market 2026"
+      },
+      "date": "2026.12.01 – 2026.12.25",
+      "summary": {
+        "zh": "以港口海景为背景，结合德国风情与浪漫灯饰的超人气海岸庆典。",
+        "ja": "港の夜景を背景に、ドイツの雰囲気と美しいイルミネーションが楽しめる人気イベント。",
+        "en": "A popular seaside festival combining German charm and romantic illuminations with harbor views."
+      },
+      "url": "https://www.yokohama-akarenga.jp/christmas/"
+    },
+    {
+      "area": {
+        "zh": "东京·日比谷",
+        "ja": "東京・日比谷",
+        "en": "Tokyo Hibiya"
+      },
+      "title": {
+        "zh": "东京中城日比谷 魔法冬日灯光秀",
+        "ja": "東京ミッドタウン日比谷 イルミネーション",
+        "en": "Tokyo Midtown Hibiya Winter Illumination"
+      },
+      "date": "2026.11.13 – 2026.12.25",
+      "summary": {
+        "zh": "以奇幻魔法为主题的大型灯光秀，点亮充满浪漫氛围的节日街头。",
+        "ja": "魔法をテーマにした幻想的なイルミネーションが、ロマンチックな冬の街を彩る。",
+        "en": "A magical winter illumination transforming the streets into a romantic holiday wonderland."
+      },
+      "url": "https://www.hibiya.tokyo-midtown.com/"
+    },
+    {
+      "area": {
+        "zh": "千叶·幕张",
+        "ja": "千葉・幕張",
+        "en": "Chiba Makuhari"
+      },
+      "title": {
+        "zh": "幕张新都心 冬季灯光秀 2026",
+        "ja": "幕張新都心 イルミネーション 2026",
+        "en": "Makuhari New City Winter Illumination 2026"
+      },
+      "date": "2026.11.01 – 2026.12.25",
+      "summary": {
+        "zh": "车站周边及商业区闪耀着璀璨灯饰，营造温馨愉悦的圣诞购物氛围。",
+        "ja": "駅周辺や商業施設が華やかな光に包まれ、心温まるホリデーシーズンを演出。",
+        "en": "Brilliant lights around the station create a warm and joyful holiday shopping atmosphere."
+      },
+      "url": "https://www.makuhari.or.jp/"
+    }
+  ]
+}
